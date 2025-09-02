@@ -1,0 +1,1398 @@
+{\rtf1\ansi\ansicpg936\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-CN">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>\uc0\u35760 \u24518 \u23467 \u27583  - \u20114 \u21160 \u23398 \u20064 \u24037 \u20855 </title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <style>\
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');\
+        \
+        body \{\
+            font-family: 'Noto Sans SC', sans-serif;\
+        \}\
+        \
+        .palace-room \{\
+            transition: all 0.3s ease;\
+            cursor: pointer;\
+        \}\
+        \
+        .palace-room:hover \{\
+            transform: scale(1.05);\
+        \}\
+        \
+        .memory-item \{\
+            animation: fadeInUp 0.5s ease forwards;\
+            opacity: 0;\
+            transform: translateY(20px);\
+        \}\
+        \
+        @keyframes fadeInUp \{\
+            to \{\
+                opacity: 1;\
+                transform: translateY(0);\
+            \}\
+        \}\
+        \
+        .step-indicator \{\
+            transition: all 0.3s ease;\
+        \}\
+        \
+        .step-active \{\
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+            color: white;\
+        \}\
+        \
+        .step-completed \{\
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);\
+            color: white;\
+        \}\
+        \
+        .floating-animation \{\
+            animation: float 3s ease-in-out infinite;\
+        \}\
+        \
+        @keyframes float \{\
+            0%, 100% \{ transform: translateY(0px); \}\
+            50% \{ transform: translateY(-10px); \}\
+        \}\
+        \
+        .location-option \{\
+            transition: all 0.3s ease;\
+        \}\
+        \
+        .location-option.selected \{\
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+            color: white;\
+            transform: scale(1.05);\
+        \}\
+        \
+        .location-option.activated \{\
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);\
+            color: white;\
+        \}\
+        \
+        .delete-btn \{\
+            z-index: 10;\
+        \}\
+        \
+        .delete-btn:hover \{\
+            background-color: rgba(239, 68, 68, 0.1);\
+            border-radius: 4px;\
+            padding: 2px 4px;\
+        \}\
+        \
+        .custom-location \{\
+            border: 2px dashed #d1d5db;\
+            transition: all 0.3s ease;\
+        \}\
+        \
+        .custom-location:hover \{\
+            border-color: #6366f1;\
+            background-color: #f8fafc;\
+        \}\
+        \
+        .scene-background \{\
+            background-size: cover;\
+            background-position: center;\
+            background-repeat: no-repeat;\
+        \}\
+        \
+        .icon-option.selected \{\
+            background-color: #3b82f6;\
+            color: white;\
+            transform: scale(1.1);\
+        \}\
+    </style>\
+</head>\
+<body class="bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100 min-h-screen">\
+    <!-- \uc0\u22836 \u37096  -->\
+    <header class="bg-white shadow-lg">\
+        <div class="max-w-6xl mx-auto px-6 py-4">\
+            <div class="flex items-center justify-between">\
+                <div class="flex items-center space-x-3">\
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg flex items-center justify-center">\
+                        <span class="text-white text-xl">\uc0\u55356 \u57328 </span>\
+                    </div>\
+                    <h1 class="text-2xl font-bold text-gray-800">\uc0\u35760 \u24518 \u23467 \u27583 \u23398 \u20064 \u24037 \u20855 </h1>\
+                </div>\
+                <div class="text-sm text-gray-600">\
+                    \uc0\u27493 \u39588  <span id="currentStep">1</span> / 6\
+                </div>\
+            </div>\
+        </div>\
+    </header>\
+\
+    <div class="max-w-6xl mx-auto px-6 py-8">\
+        <!-- \uc0\u27493 \u39588 \u25351 \u31034 \u22120  -->\
+        <div class="flex justify-center mb-8">\
+            <div class="flex space-x-4">\
+                <div class="step-indicator step-active w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" data-step="1">1</div>\
+                <div class="step-indicator bg-gray-200 text-gray-600 w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" data-step="2">2</div>\
+                <div class="step-indicator bg-gray-200 text-gray-600 w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" data-step="3">3</div>\
+                <div class="step-indicator bg-gray-200 text-gray-600 w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" data-step="4">4</div>\
+                <div class="step-indicator bg-gray-200 text-gray-600 w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" data-step="5">5</div>\
+                <div class="step-indicator bg-gray-200 text-gray-600 w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" data-step="6">6</div>\
+            </div>\
+        </div>\
+\
+        <!-- \uc0\u20027 \u35201 \u20869 \u23481 \u21306 \u22495  -->\
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">\
+            <!-- \uc0\u27493 \u39588 1: \u20171 \u32461  -->\
+            <div id="step1" class="step-content">\
+                <div class="text-center mb-8">\
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">\uc0\u27426 \u36814 \u26469 \u21040 \u35760 \u24518 \u23467 \u27583 </h2>\
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">\uc0\u35760 \u24518 \u23467 \u27583 \u26159 \u19968 \u31181 \u21476 \u32769 \u32780 \u24378 \u22823 \u30340 \u35760 \u24518 \u25216 \u24039 \u65292 \u36890 \u36807 \u23558 \u20449 \u24687 \u19982 \u29087 \u24713 \u30340 \u31354 \u38388 \u20301 \u32622 \u20851 \u32852 \u65292 \u22823 \u24133 \u25552 \u21319 \u35760 \u24518 \u25928 \u26524 \u12290 </p>\
+                </div>\
+                \
+                <div class="grid md:grid-cols-3 gap-6 mb-8">\
+                    <div class="text-center p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl">\
+                        <div class="text-4xl mb-3">\uc0\u55358 \u56800 </div>\
+                        <h3 class="font-semibold text-gray-800 mb-2">\uc0\u25552 \u21319 \u35760 \u24518 </h3>\
+                        <p class="text-sm text-gray-600">\uc0\u21033 \u29992 \u31354 \u38388 \u35760 \u24518 \u30340 \u22825 \u28982 \u20248 \u21183 </p>\
+                    </div>\
+                    <div class="text-center p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl">\
+                        <div class="text-4xl mb-3">\uc0\u55356 \u57312 </div>\
+                        <h3 class="font-semibold text-gray-800 mb-2">\uc0\u29087 \u24713 \u31354 \u38388 </h3>\
+                        <p class="text-sm text-gray-600">\uc0\u20351 \u29992 \u20320 \u29087 \u24713 \u30340 \u22320 \u28857 \u20316 \u20026 \u22522 \u30784 </p>\
+                    </div>\
+                    <div class="text-center p-6 bg-gradient-to-br from-green-50 to-teal-50 rounded-xl">\
+                        <div class="text-4xl mb-3">\uc0\u55357 \u56599 </div>\
+                        <h3 class="font-semibold text-gray-800 mb-2">\uc0\u20851 \u32852 \u35760 \u24518 </h3>\
+                        <p class="text-sm text-gray-600">\uc0\u23558 \u20449 \u24687 \u19982 \u20855 \u20307 \u20301 \u32622 \u32465 \u23450 </p>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- \uc0\u27493 \u39588 2: \u36873 \u25321 \u35760 \u24518 \u31867 \u22411  -->\
+            <div id="step2" class="step-content hidden">\
+                <div class="text-center mb-8">\
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">\uc0\u36873 \u25321 \u35760 \u24518 \u20869 \u23481 \u31867 \u22411 </h2>\
+                    <p class="text-lg text-gray-600">\uc0\u36873 \u25321 \u20320 \u35201 \u35760 \u24518 \u30340 \u20869 \u23481 \u31867 \u22411 \u65292 \u25105 \u20204 \u20250 \u20026 \u20320 \u25552 \u20379 \u30456 \u24212 \u30340 \u35760 \u24518 \u31574 \u30053 </p>\
+                </div>\
+                \
+                <div class="grid md:grid-cols-2 gap-6 mb-8">\
+                    <div class="memory-type-option palace-room bg-gradient-to-br from-blue-100 to-cyan-100 p-8 rounded-xl border-2 border-transparent hover:border-cyan-300 cursor-pointer" data-type="numbers">\
+                        <div class="text-center">\
+                            <div class="text-5xl mb-4">\uc0\u55357 \u56610 </div>\
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">\uc0\u25968 \u23383 \u20018 \u32452 \u21512 </h3>\
+                            <p class="text-gray-600 mb-4">\uc0\u35760 \u24518 \u30005 \u35805 \u21495 \u30721 \u12289 \u38134 \u34892 \u21345 \u21495 \u12289 \u23494 \u30721 \u31561 \u25968 \u23383 \u20449 \u24687 </p>\
+                            <div class="text-sm text-gray-500">\
+                                <span class="bg-gray-100 px-2 py-1 rounded">\uc0\u26368 \u22810 12\u20010 \u25968 \u23383 \u20018 </span>\
+                            </div>\
+                        </div>\
+                    </div>\
+                    \
+                    <div class="memory-type-option palace-room bg-gradient-to-br from-green-100 to-emerald-100 p-8 rounded-xl border-2 border-transparent hover:border-emerald-300 cursor-pointer" data-type="words">\
+                        <div class="text-center">\
+                            <div class="text-5xl mb-4">\uc0\u55357 \u56541 </div>\
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">\uc0\u21333 \u35789 \u32452 \u21512 </h3>\
+                            <p class="text-gray-600 mb-4">\uc0\u35760 \u24518 \u33521 \u35821 \u21333 \u35789 \u12289 \u19987 \u19994 \u26415 \u35821 \u12289 \u36141 \u29289 \u28165 \u21333 \u31561 </p>\
+                            <div class="text-sm text-gray-500">\
+                                <span class="bg-gray-100 px-2 py-1 rounded">\uc0\u26368 \u22810 12\u20010 \u21333 \u35789 </span>\
+                            </div>\
+                        </div>\
+                    </div>\
+                </div>\
+                \
+                <div id="selectedMemoryType" class="hidden bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-xl border border-green-200">\
+                    <div class="flex items-center">\
+                        <div class="text-2xl mr-3">\uc0\u9989 </div>\
+                        <div>\
+                            <h3 class="font-semibold text-gray-800">\uc0\u24050 \u36873 \u25321 \u35760 \u24518 \u31867 \u22411 </h3>\
+                            <p class="text-gray-600" id="memoryTypeDescription"></p>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- \uc0\u27493 \u39588 3: \u36873 \u25321 \u35760 \u24518 \u22330 \u26223  -->\
+            <div id="step3" class="step-content hidden">\
+                <div class="text-center mb-8">\
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">\uc0\u36873 \u25321 \u35760 \u24518 \u22330 \u26223 </h2>\
+                    <p class="text-lg text-gray-600">\uc0\u36873 \u25321 \u19968 \u20010 \u20320 \u29087 \u24713 \u30340 \u22330 \u26223 \u20316 \u20026 \u35760 \u24518 \u23467 \u27583 \u30340 \u22522 \u30784 </p>\
+                </div>\
+                \
+                <div class="grid md:grid-cols-2 gap-6 mb-8">\
+                    <div class="scene-option palace-room bg-gradient-to-br from-yellow-100 to-orange-100 p-8 rounded-xl border-2 border-transparent hover:border-orange-300 cursor-pointer" data-scene="home">\
+                        <div class="text-center">\
+                            <div class="text-5xl mb-4">\uc0\u55356 \u57312 </div>\
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">\uc0\u25105 \u30340 \u23478 </h3>\
+                            <p class="text-gray-600 mb-4">\uc0\u20351 \u29992 \u23478 \u20013 \u30340 \u21508 \u20010 \u25151 \u38388 \u21644 \u21306 \u22495 </p>\
+                            <div class="text-sm text-gray-500">\
+                                <span class="bg-gray-100 px-2 py-1 rounded mr-2">10\uc0\u20010 \u39044 \u35774 \u20301 \u32622 </span>\
+                                <span class="bg-gray-100 px-2 py-1 rounded">5\uc0\u20010 \u33258 \u23450 \u20041 \u20301 \u32622 </span>\
+                            </div>\
+                        </div>\
+                    </div>\
+                    \
+                    <div class="scene-option palace-room bg-gradient-to-br from-blue-100 to-indigo-100 p-8 rounded-xl border-2 border-transparent hover:border-indigo-300 cursor-pointer" data-scene="office">\
+                        <div class="text-center">\
+                            <div class="text-5xl mb-4">\uc0\u55356 \u57314 </div>\
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">\uc0\u21150 \u20844 \u23460 </h3>\
+                            <p class="text-gray-600 mb-4">\uc0\u20351 \u29992 \u21150 \u20844 \u29615 \u22659 \u20013 \u30340 \u21508 \u20010 \u21306 \u22495 </p>\
+                            <div class="text-sm text-gray-500">\
+                                <span class="bg-gray-100 px-2 py-1 rounded mr-2">10\uc0\u20010 \u39044 \u35774 \u20301 \u32622 </span>\
+                                <span class="bg-gray-100 px-2 py-1 rounded">5\uc0\u20010 \u33258 \u23450 \u20041 \u20301 \u32622 </span>\
+                            </div>\
+                        </div>\
+                    </div>\
+                </div>\
+                \
+                <!-- \uc0\u32972 \u26223 \u22270 \u29255 \u19978 \u20256  -->\
+                <div id="backgroundUpload" class="hidden mb-6">\
+                    <div class="bg-gray-50 p-6 rounded-xl border-2 border-dashed border-gray-300">\
+                        <div class="text-center">\
+                            <div class="text-3xl mb-3">\uc0\u55357 \u56567 </div>\
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">\uc0\u19978 \u20256 \u22330 \u26223 \u32972 \u26223 \u22270 \u65288 \u21487 \u36873 \u65289 </h3>\
+                            <p class="text-gray-600 mb-4">\uc0\u19978 \u20256 \u19968 \u24352 \u20320 \u29087 \u24713 \u22330 \u26223 \u30340 \u29031 \u29255 \u65292 \u35753 \u35760 \u24518 \u26356 \u21152 \u29983 \u21160 </p>\
+                            <input type="file" id="sceneImage" accept="image/*" class="hidden">\
+                            <button onclick="document.getElementById('sceneImage').click()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-all">\
+                                \uc0\u36873 \u25321 \u22270 \u29255 \
+                            </button>\
+                            <p class="text-xs text-gray-500 mt-2">\uc0\u25903 \u25345  JPG\u12289 PNG \u26684 \u24335 </p>\
+                        </div>\
+                    </div>\
+                </div>\
+                \
+                <div id="selectedScene" class="hidden bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-xl border border-green-200">\
+                    <div class="flex items-center">\
+                        <div class="text-2xl mr-3">\uc0\u9989 </div>\
+                        <div>\
+                            <h3 class="font-semibold text-gray-800">\uc0\u24050 \u36873 \u25321 \u22330 \u26223 </h3>\
+                            <p class="text-gray-600" id="sceneDescription"></p>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- \uc0\u27493 \u39588 4: \u35268 \u21010 \u35760 \u24518 \u36335 \u32447  -->\
+            <div id="step4" class="step-content hidden">\
+                <div class="text-center mb-8">\
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">\uc0\u35268 \u21010 \u35760 \u24518 \u36335 \u32447 </h2>\
+                    <p class="text-lg text-gray-600">\uc0\u36873 \u25321 \u24182 \u25490 \u24207 \u20320 \u30340 \u35760 \u24518 \u20301 \u32622 \u28857 \u65292 \u26368 \u22810 \u21487 \u36873 \u25321 12\u20010 \u20301 \u32622 </p>\
+                </div>\
+                \
+                <div class="grid md:grid-cols-2 gap-8">\
+                    <!-- \uc0\u21487 \u36873 \u20301 \u32622  -->\
+                    <div>\
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">\uc0\u21487 \u36873 \u20301 \u32622 </h3>\
+                        <div id="availableLocations" class="space-y-3">\
+                            <!-- \uc0\u21160 \u24577 \u29983 \u25104 \u20301 \u32622 \u36873 \u39033  -->\
+                        </div>\
+                        \
+                        <!-- \uc0\u33258 \u23450 \u20041 \u20301 \u32622  -->\
+                        <div class="mt-6">\
+                            <h4 class="text-lg font-semibold text-gray-700 mb-3">\uc0\u33258 \u23450 \u20041 \u20301 \u32622 </h4>\
+                            <div id="customLocations" class="space-y-2">\
+                                <!-- \uc0\u21160 \u24577 \u29983 \u25104 \u33258 \u23450 \u20041 \u20301 \u32622  -->\
+                            </div>\
+                            <button id="addCustomLocation" class="w-full custom-location p-4 rounded-lg text-center text-gray-600 hover:text-blue-600 transition-all">\
+                                <div class="text-2xl mb-1">\uc0\u10133 </div>\
+                                <div class="text-sm">\uc0\u28155 \u21152 \u33258 \u23450 \u20041 \u20301 \u32622 </div>\
+                            </button>\
+                        </div>\
+                    </div>\
+                    \
+                    <!-- \uc0\u24050 \u36873 \u36335 \u32447  -->\
+                    <div>\
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">\uc0\u35760 \u24518 \u36335 \u32447  <span id="routeCount" class="text-sm text-gray-500">(0/12)</span></h3>\
+                        <div id="selectedRoute" class="space-y-2 min-h-[200px] bg-gray-50 p-4 rounded-xl border-2 border-dashed border-gray-300">\
+                            <div class="text-center text-gray-500 py-8">\
+                                <div class="text-3xl mb-2">\uc0\u55356 \u57263 </div>\
+                                <p>\uc0\u28857 \u20987 \u24038 \u20391 \u20301 \u32622 \u26469 \u28155 \u21152 \u21040 \u36335 \u32447 \u20013 </p>\
+                            </div>\
+                        </div>\
+                        \
+                        <div class="mt-4 text-center">\
+                            <button id="clearRoute" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-all disabled:opacity-50" disabled>\
+                                \uc0\u28165 \u31354 \u36335 \u32447 \
+                            </button>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- \uc0\u27493 \u39588 5: \u22635 \u20889 \u35760 \u24518 \u20869 \u23481  -->\
+            <div id="step5" class="step-content hidden">\
+                <div class="text-center mb-8">\
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">\uc0\u22635 \u20889 \u35760 \u24518 \u20869 \u23481 </h2>\
+                    <p class="text-lg text-gray-600">\uc0\u20026 \u27599 \u20010 \u20301 \u32622 \u22635 \u20889 \u21407 \u20869 \u23481 \u21644 \u35760 \u24518 \u26367 \u20195 \u21697 \u65292 \u24314 \u31435 \u29983 \u21160 \u30340 \u32852 \u24819 </p>\
+                </div>\
+                \
+                <div id="memoryContentForm" class="space-y-6">\
+                    <!-- \uc0\u21160 \u24577 \u29983 \u25104 \u35760 \u24518 \u20869 \u23481 \u34920 \u21333  -->\
+                </div>\
+                \
+                <div class="mt-8 bg-blue-50 p-6 rounded-xl">\
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">\uc0\u55357 \u56481  \u35760 \u24518 \u25216 \u24039 \u25552 \u31034 </h3>\
+                    <ul class="text-sm text-gray-600 space-y-2">\
+                        <li>\'95 <strong>\uc0\u35760 \u24518 \u26367 \u20195 \u21697 </strong>\u65306 \u23558 \u25277 \u35937 \u20869 \u23481 \u36716 \u21270 \u20026 \u20855 \u20307 \u12289 \u29983 \u21160 \u30340 \u22270 \u20687 </li>\
+                        <li>\'95 <strong>\uc0\u22840 \u24352 \u32852 \u24819 </strong>\u65306 \u36234 \u22855 \u29305 \u12289 \u22840 \u24352 \u30340 \u30011 \u38754 \u36234 \u23481 \u26131 \u35760 \u20303 </li>\
+                        <li>\'95 <strong>\uc0\u24773 \u24863 \u36830 \u25509 </strong>\u65306 \u21152 \u20837 \u24773 \u24863 \u33394 \u24425 \u65292 \u35753 \u35760 \u24518 \u26356 \u28145 \u21051 </li>\
+                        <li>\'95 <strong>\uc0\u21160 \u20316 \u22330 \u26223 </strong>\u65306 \u24819 \u35937 \u29289 \u21697 \u22312 \u35813 \u20301 \u32622 \u21457 \u29983 \u30340 \u21160 \u20316 \u25110 \u25925 \u20107 </li>\
+                    </ul>\
+                </div>\
+            </div>\
+\
+            <!-- \uc0\u27493 \u39588 6: \u23384 \u26723  -->\
+            <div id="step6" class="step-content hidden">\
+                <div class="text-center mb-8">\
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">\uc0\u20445 \u23384 \u35760 \u24518 \u26696 \u20363 </h2>\
+                    <p class="text-lg text-gray-600">\uc0\u20026 \u36825 \u20010 \u35760 \u24518 \u23467 \u27583 \u26696 \u20363 \u21629 \u21517 \u65292 \u26041 \u20415 \u26085 \u21518 \u26597 \u30475 \u21644 \u32451 \u20064 </p>\
+                </div>\
+                \
+                <div class="max-w-2xl mx-auto">\
+                    <div class="bg-gradient-to-br from-purple-50 to-blue-50 p-8 rounded-xl mb-6">\
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">\uc0\u26696 \u20363 \u20449 \u24687 </h3>\
+                        \
+                        <div class="space-y-4">\
+                            <div>\
+                                <label class="block text-sm font-medium text-gray-700 mb-2">\uc0\u26696 \u20363 \u21517 \u31216 </label>\
+                                <input type="text" id="caseName" placeholder="\uc0\u20363 \u22914 \u65306 \u33521 \u35821 \u21333 \u35789 \u31532 \u19968 \u32452 \u12289 \u38134 \u34892 \u21345 \u23494 \u30721 \u31561 " class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">\
+                            </div>\
+                            \
+                            <div>\
+                                <label class="block text-sm font-medium text-gray-700 mb-2">\uc0\u22791 \u27880 \u35828 \u26126 \u65288 \u21487 \u36873 \u65289 </label>\
+                                <textarea id="caseNotes" placeholder="\uc0\u28155 \u21152 \u19968 \u20123 \u22791 \u27880 \u65292 \u27604 \u22914 \u23398 \u20064 \u30446 \u26631 \u12289 \u37325 \u35201 \u25552 \u37266 \u31561 " rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>\
+                            </div>\
+                        </div>\
+                    </div>\
+                    \
+                    <!-- \uc0\u26696 \u20363 \u39044 \u35272  -->\
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 mb-6">\
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">\uc0\u26696 \u20363 \u39044 \u35272 </h3>\
+                        <div id="casePreview" class="space-y-3">\
+                            <!-- \uc0\u21160 \u24577 \u29983 \u25104 \u39044 \u35272 \u20869 \u23481  -->\
+                        </div>\
+                    </div>\
+                    \
+                    <div class="text-center">\
+                        <button id="saveCase" class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-3 rounded-lg font-semibold hover:from-green-600 hover:to-emerald-600 transition-all disabled:opacity-50" disabled>\
+                            \uc0\u55357 \u56510  \u20445 \u23384 \u26696 \u20363 \
+                        </button>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- \uc0\u23548 \u33322 \u25353 \u38062  -->\
+        <div class="flex justify-between">\
+            <button id="prevBtn" class="bg-gray-300 text-gray-600 px-6 py-3 rounded-lg font-semibold cursor-not-allowed" disabled>\
+                \uc0\u8592  \u19978 \u19968 \u27493 \
+            </button>\
+            <button id="nextBtn" class="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-600 transition-all">\
+                \uc0\u19979 \u19968 \u27493  \u8594 \
+            </button>\
+        </div>\
+    </div>\
+\
+    <!-- \uc0\u33258 \u23450 \u20041 \u20301 \u32622 \u36755 \u20837 \u27169 \u24577 \u26694  -->\
+    <div id="customLocationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">\
+        <div class="flex items-center justify-center min-h-screen p-4">\
+            <div class="bg-white rounded-2xl shadow-xl max-w-md w-full">\
+                <div class="p-6 border-b border-gray-200">\
+                    <h3 class="text-xl font-bold text-gray-800">\uc0\u28155 \u21152 \u33258 \u23450 \u20041 \u20301 \u32622 </h3>\
+                </div>\
+                <div class="p-6">\
+                    <div class="mb-4">\
+                        <label class="block text-sm font-medium text-gray-700 mb-2">\uc0\u20301 \u32622 \u21517 \u31216 </label>\
+                        <input type="text" id="customLocationName" placeholder="\uc0\u20363 \u22914 \u65306 \u25105 \u30340 \u20070 \u26700 \u12289 \u20912 \u31665 \u39030 \u37096 \u12289 \u31383 \u21488 \u31561 " class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" maxlength="20">\
+                        <p class="text-xs text-gray-500 mt-1">\uc0\u26368 \u22810 20\u20010 \u23383 \u31526 </p>\
+                    </div>\
+                    <div class="mb-6">\
+                        <label class="block text-sm font-medium text-gray-700 mb-2">\uc0\u36873 \u25321 \u22270 \u26631 \u65288 \u21487 \u36873 \u65289 </label>\
+                        <div class="grid grid-cols-6 gap-2">\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55357 \u56525 ">\u55357 \u56525 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u11088 ">\u11088 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55356 \u57263 ">\u55356 \u57263 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55357 \u56481 ">\u55357 \u56481 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55357 \u56613 ">\u55357 \u56613 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55357 \u56462 ">\u55357 \u56462 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55356 \u57119 ">\u55356 \u57119 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55356 \u57256 ">\u55356 \u57256 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55356 \u57258 ">\u55356 \u57258 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55356 \u57261 ">\u55356 \u57261 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55356 \u57266 ">\u55356 \u57266 </button>\
+                            <button type="button" class="icon-option w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl hover:bg-blue-100 transition-all" data-icon="\uc0\u55356 \u57272 ">\u55356 \u57272 </button>\
+                        </div>\
+                        <p class="text-xs text-gray-500 mt-2">\uc0\u40664 \u35748 \u20351 \u29992  \u55357 \u56525  \u22270 \u26631 </p>\
+                    </div>\
+                </div>\
+                <div class="p-6 border-t border-gray-200 flex justify-end space-x-3">\
+                    <button id="cancelCustomLocation" class="px-4 py-2 text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-all">\uc0\u21462 \u28040 </button>\
+                    <button id="confirmCustomLocation" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>\uc0\u30830 \u23450 </button>\
+                </div>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <!-- \uc0\u24050 \u20445 \u23384 \u26696 \u20363 \u26597 \u30475 \u27169 \u24577 \u26694  -->\
+    <div id="savedCasesModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">\
+        <div class="flex items-center justify-center min-h-screen p-4">\
+            <div class="bg-white rounded-2xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">\
+                <div class="p-6 border-b border-gray-200">\
+                    <div class="flex items-center justify-between">\
+                        <h2 class="text-2xl font-bold text-gray-800">\uc0\u24050 \u20445 \u23384 \u30340 \u35760 \u24518 \u26696 \u20363 </h2>\
+                        <button id="closeCasesModal" class="text-gray-500 hover:text-gray-700">\
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">\
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>\
+                            </svg>\
+                        </button>\
+                    </div>\
+                </div>\
+                <div id="savedCasesList" class="p-6">\
+                    <!-- \uc0\u21160 \u24577 \u29983 \u25104 \u24050 \u20445 \u23384 \u26696 \u20363 \u21015 \u34920  -->\
+                </div>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <script>\
+        let currentStep = 1;\
+        let selectedMemoryType = null;\
+        let selectedScene = null;\
+        let sceneBackground = null;\
+        let selectedRoute = [];\
+        let memoryContents = \{\};\
+        let customLocationCount = 0;\
+        \
+        const homeLocations = [\
+            \{ id: 'entrance', name: '\uc0\u20837 \u21475 ', icon: '\u55357 \u57002 ' \},\
+            \{ id: 'living', name: '\uc0\u23458 \u21381 ', icon: '\u55357 \u57035 \u65039 ' \},\
+            \{ id: 'kitchen', name: '\uc0\u21416 \u25151 ', icon: '\u55356 \u57203 ' \},\
+            \{ id: 'master_bedroom', name: '\uc0\u20027 \u21351 ', icon: '\u55357 \u57039 \u65039 ' \},\
+            \{ id: 'second_bedroom', name: '\uc0\u27425 \u21351 ', icon: '\u55357 \u57036 ' \},\
+            \{ id: 'study', name: '\uc0\u20070 \u25151 ', icon: '\u55357 \u56538 ' \},\
+            \{ id: 'game_room', name: '\uc0\u28216 \u25103 \u25151 ', icon: '\u55356 \u57262 ' \},\
+            \{ id: 'bathroom', name: '\uc0\u21397 \u25152 ', icon: '\u55357 \u57021 ' \},\
+            \{ id: 'dining', name: '\uc0\u39184 \u21381 ', icon: '\u55356 \u57213 \u65039 ' \},\
+            \{ id: 'balcony', name: '\uc0\u38451 \u21488 ', icon: '\u55356 \u57151 ' \}\
+        ];\
+        \
+        const officeLocations = [\
+            \{ id: 'entrance', name: '\uc0\u20837 \u21475 ', icon: '\u55357 \u57002 ' \},\
+            \{ id: 'reception', name: '\uc0\u21069 \u21488 ', icon: '\u55356 \u57314 ' \},\
+            \{ id: 'my_desk', name: '\uc0\u25105 \u30340 \u24037 \u20301 ', icon: '\u55357 \u56507 ' \},\
+            \{ id: 'boss_desk', name: '\uc0\u32769 \u26495 \u24037 \u20301 ', icon: '\u55357 \u56404 ' \},\
+            \{ id: 'finance', name: '\uc0\u36130 \u21153 \u23460 ', icon: '\u55357 \u56496 ' \},\
+            \{ id: 'meeting', name: '\uc0\u20250 \u35758 \u23460 ', icon: '\u55357 \u56522 ' \},\
+            \{ id: 'warehouse', name: '\uc0\u20179 \u24211 ', icon: '\u55357 \u56550 ' \},\
+            \{ id: 'water', name: '\uc0\u39278 \u27700 \u21306 ', icon: '\u55357 \u56487 ' \},\
+            \{ id: 'dining', name: '\uc0\u29992 \u39184 \u21306 ', icon: '\u55356 \u57213 \u65039 ' \},\
+            \{ id: 'rest', name: '\uc0\u20241 \u24687 \u23460 ', icon: '\u9749 ' \}\
+        ];\
+\
+        // \uc0\u21021 \u22987 \u21270 \
+        document.addEventListener('DOMContentLoaded', function() \{\
+            updateStepDisplay();\
+            setupEventListeners();\
+            loadSavedCases();\
+        \});\
+\
+        function setupEventListeners() \{\
+            // \uc0\u23548 \u33322 \u25353 \u38062 \
+            document.getElementById('prevBtn').addEventListener('click', previousStep);\
+            document.getElementById('nextBtn').addEventListener('click', nextStep);\
+            \
+            // \uc0\u35760 \u24518 \u31867 \u22411 \u36873 \u25321 \
+            document.querySelectorAll('.memory-type-option').forEach(option => \{\
+                option.addEventListener('click', selectMemoryType);\
+            \});\
+            \
+            // \uc0\u22330 \u26223 \u36873 \u25321 \
+            document.querySelectorAll('.scene-option').forEach(option => \{\
+                option.addEventListener('click', selectScene);\
+            \});\
+            \
+            // \uc0\u32972 \u26223 \u22270 \u29255 \u19978 \u20256 \
+            document.getElementById('sceneImage').addEventListener('change', handleImageUpload);\
+            \
+            // \uc0\u33258 \u23450 \u20041 \u20301 \u32622 \u28155 \u21152 \
+            document.getElementById('addCustomLocation').addEventListener('click', showCustomLocationModal);\
+            \
+            // \uc0\u33258 \u23450 \u20041 \u20301 \u32622 \u27169 \u24577 \u26694 \u20107 \u20214 \
+            document.getElementById('cancelCustomLocation').addEventListener('click', closeCustomLocationModal);\
+            document.getElementById('confirmCustomLocation').addEventListener('click', confirmCustomLocation);\
+            document.getElementById('customLocationName').addEventListener('input', validateCustomLocationInput);\
+            \
+            // \uc0\u22270 \u26631 \u36873 \u25321 \u20107 \u20214 \
+            document.querySelectorAll('.icon-option').forEach(option => \{\
+                option.addEventListener('click', selectIcon);\
+            \});\
+            \
+            // \uc0\u28165 \u31354 \u36335 \u32447 \
+            document.getElementById('clearRoute').addEventListener('click', clearRoute);\
+            \
+            // \uc0\u26696 \u20363 \u21517 \u31216 \u36755 \u20837 \
+            document.getElementById('caseName').addEventListener('input', updateSaveButton);\
+            \
+            // \uc0\u20445 \u23384 \u26696 \u20363 \
+            document.getElementById('saveCase').addEventListener('click', saveCase);\
+            \
+            // \uc0\u27169 \u24577 \u26694 \u20851 \u38381 \
+            document.getElementById('closeCasesModal').addEventListener('click', closeCasesModal);\
+            \
+            // \uc0\u38190 \u30424 \u20107 \u20214 \u25903 \u25345 \
+            document.addEventListener('keydown', handleKeyboardEvents);\
+        \}\
+\
+        function updateStepDisplay() \{\
+            // \uc0\u38544 \u34255 \u25152 \u26377 \u27493 \u39588 \
+            document.querySelectorAll('.step-content').forEach(step => \{\
+                step.classList.add('hidden');\
+            \});\
+            \
+            // \uc0\u26174 \u31034 \u24403 \u21069 \u27493 \u39588 \
+            document.getElementById(`step$\{currentStep\}`).classList.remove('hidden');\
+            \
+            // \uc0\u26356 \u26032 \u27493 \u39588 \u25351 \u31034 \u22120 \
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => \{\
+                const stepNum = index + 1;\
+                indicator.classList.remove('step-active', 'step-completed');\
+                \
+                if (stepNum < currentStep) \{\
+                    indicator.classList.add('step-completed');\
+                \} else if (stepNum === currentStep) \{\
+                    indicator.classList.add('step-active');\
+                \} else \{\
+                    indicator.classList.add('bg-gray-200', 'text-gray-600');\
+                \}\
+            \});\
+            \
+            // \uc0\u26356 \u26032 \u24403 \u21069 \u27493 \u39588 \u26174 \u31034 \
+            document.getElementById('currentStep').textContent = currentStep;\
+            \
+            // \uc0\u26356 \u26032 \u23548 \u33322 \u25353 \u38062 \
+            const prevBtn = document.getElementById('prevBtn');\
+            const nextBtn = document.getElementById('nextBtn');\
+            \
+            prevBtn.disabled = currentStep === 1;\
+            prevBtn.className = currentStep === 1 \
+                ? 'bg-gray-300 text-gray-600 px-6 py-3 rounded-lg font-semibold cursor-not-allowed'\
+                : 'bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-600 transition-all';\
+            \
+            // \uc0\u26816 \u26597 \u26159 \u21542 \u21487 \u20197 \u36827 \u20837 \u19979 \u19968 \u27493 \
+            const canProceed = checkStepCompletion();\
+            nextBtn.disabled = !canProceed && currentStep < 6;\
+            \
+            if (currentStep === 6) \{\
+                nextBtn.textContent = '\uc0\u26597 \u30475 \u24050 \u20445 \u23384 \u26696 \u20363 ';\
+                nextBtn.className = 'bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-3 rounded-lg font-semibold hover:from-green-600 hover:to-emerald-600 transition-all';\
+            \} else \{\
+                nextBtn.textContent = '\uc0\u19979 \u19968 \u27493  \u8594 ';\
+                nextBtn.className = canProceed \
+                    ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-600 transition-all'\
+                    : 'bg-gray-300 text-gray-600 px-6 py-3 rounded-lg font-semibold cursor-not-allowed';\
+            \}\
+        \}\
+\
+        function checkStepCompletion() \{\
+            switch(currentStep) \{\
+                case 1: return true;\
+                case 2: return selectedMemoryType !== null;\
+                case 3: return selectedScene !== null;\
+                case 4: return selectedRoute.length > 0;\
+                case 5: return Object.keys(memoryContents).length === selectedRoute.length;\
+                case 6: return true;\
+                default: return false;\
+            \}\
+        \}\
+\
+        function nextStep() \{\
+            if (currentStep === 6) \{\
+                showSavedCases();\
+                return;\
+            \}\
+            \
+            if (checkStepCompletion() && currentStep < 6) \{\
+                currentStep++;\
+                \
+                // \uc0\u29305 \u27530 \u22788 \u29702 \u26576 \u20123 \u27493 \u39588 \u30340 \u21021 \u22987 \u21270 \
+                if (currentStep === 4) \{\
+                    initializeLocationSelection();\
+                \} else if (currentStep === 5) \{\
+                    initializeMemoryContentForm();\
+                \} else if (currentStep === 6) \{\
+                    initializeCasePreview();\
+                \}\
+                \
+                updateStepDisplay();\
+            \}\
+        \}\
+\
+        function previousStep() \{\
+            if (currentStep > 1) \{\
+                currentStep--;\
+                updateStepDisplay();\
+            \}\
+        \}\
+\
+        function selectMemoryType(event) \{\
+            const memoryType = event.currentTarget.dataset.type;\
+            selectedMemoryType = memoryType;\
+            \
+            // \uc0\u31227 \u38500 \u20854 \u20182 \u36873 \u25321 \u30340 \u26679 \u24335 \
+            document.querySelectorAll('.memory-type-option').forEach(option => \{\
+                option.classList.remove('ring-4', 'ring-blue-300');\
+            \});\
+            \
+            // \uc0\u28155 \u21152 \u36873 \u20013 \u26679 \u24335 \
+            event.currentTarget.classList.add('ring-4', 'ring-blue-300');\
+            \
+            // \uc0\u26174 \u31034 \u36873 \u25321 \u30830 \u35748 \
+            const selectedDiv = document.getElementById('selectedMemoryType');\
+            const descriptions = \{\
+                'numbers': '\uc0\u20320 \u36873 \u25321 \u20102 \u25968 \u23383 \u20018 \u32452 \u21512 \u35760 \u24518 \u65292 \u36866 \u21512 \u35760 \u24518 \u30005 \u35805 \u21495 \u30721 \u12289 \u23494 \u30721 \u31561 \u25968 \u23383 \u20449 \u24687 \u12290 ',\
+                'words': '\uc0\u20320 \u36873 \u25321 \u20102 \u21333 \u35789 \u32452 \u21512 \u35760 \u24518 \u65292 \u36866 \u21512 \u35760 \u24518 \u33521 \u35821 \u21333 \u35789 \u12289 \u19987 \u19994 \u26415 \u35821 \u31561 \u25991 \u23383 \u20449 \u24687 \u12290 '\
+            \};\
+            \
+            document.getElementById('memoryTypeDescription').textContent = descriptions[memoryType];\
+            selectedDiv.classList.remove('hidden');\
+            \
+            updateStepDisplay();\
+        \}\
+\
+        function selectScene(event) \{\
+            const scene = event.currentTarget.dataset.scene;\
+            selectedScene = scene;\
+            \
+            // \uc0\u31227 \u38500 \u20854 \u20182 \u36873 \u25321 \u30340 \u26679 \u24335 \
+            document.querySelectorAll('.scene-option').forEach(option => \{\
+                option.classList.remove('ring-4', 'ring-blue-300');\
+            \});\
+            \
+            // \uc0\u28155 \u21152 \u36873 \u20013 \u26679 \u24335 \
+            event.currentTarget.classList.add('ring-4', 'ring-blue-300');\
+            \
+            // \uc0\u26174 \u31034 \u32972 \u26223 \u19978 \u20256 \u36873 \u39033 \
+            document.getElementById('backgroundUpload').classList.remove('hidden');\
+            \
+            // \uc0\u26174 \u31034 \u36873 \u25321 \u30830 \u35748 \
+            const selectedDiv = document.getElementById('selectedScene');\
+            const descriptions = \{\
+                'home': '\uc0\u20320 \u36873 \u25321 \u20102 \u23478 \u20316 \u20026 \u35760 \u24518 \u22330 \u26223 \u65292 \u21487 \u20197 \u20351 \u29992 \u21508 \u20010 \u25151 \u38388 \u21644 \u21306 \u22495 \u26469 \u26500 \u24314 \u35760 \u24518 \u36335 \u32447 \u12290 ',\
+                'office': '\uc0\u20320 \u36873 \u25321 \u20102 \u21150 \u20844 \u23460 \u20316 \u20026 \u35760 \u24518 \u22330 \u26223 \u65292 \u21487 \u20197 \u20351 \u29992 \u21508 \u20010 \u24037 \u20316 \u21306 \u22495 \u26469 \u26500 \u24314 \u35760 \u24518 \u36335 \u32447 \u12290 '\
+            \};\
+            \
+            document.getElementById('sceneDescription').textContent = descriptions[scene];\
+            selectedDiv.classList.remove('hidden');\
+            \
+            updateStepDisplay();\
+        \}\
+\
+        function handleImageUpload(event) \{\
+            const file = event.target.files[0];\
+            if (file) \{\
+                const reader = new FileReader();\
+                reader.onload = function(e) \{\
+                    sceneBackground = e.target.result;\
+                    // \uc0\u21487 \u20197 \u22312 \u36825 \u37324 \u28155 \u21152 \u39044 \u35272 \u22270 \u29255 \u30340 \u21151 \u33021 \
+                \};\
+                reader.readAsDataURL(file);\
+            \}\
+        \}\
+\
+        function initializeLocationSelection() \{\
+            const locations = selectedScene === 'home' ? homeLocations : officeLocations;\
+            const container = document.getElementById('availableLocations');\
+            \
+            container.innerHTML = locations.map(location => `\
+                <div class="location-option bg-white p-4 rounded-lg shadow-md border-2 border-gray-200 cursor-pointer hover:border-blue-300 transition-all" data-location-id="$\{location.id\}">\
+                    <div class="flex items-center">\
+                        <span class="text-2xl mr-3">$\{location.icon\}</span>\
+                        <span class="font-medium">$\{location.name\}</span>\
+                    </div>\
+                </div>\
+            `).join('');\
+            \
+            // \uc0\u32465 \u23450 \u28857 \u20987 \u20107 \u20214 \
+            container.querySelectorAll('.location-option').forEach(option => \{\
+                option.addEventListener('click', toggleLocationSelection);\
+            \});\
+            \
+            // \uc0\u21021 \u22987 \u21270 \u33258 \u23450 \u20041 \u20301 \u32622 \
+            initializeCustomLocations();\
+        \}\
+\
+        function initializeCustomLocations() \{\
+            const container = document.getElementById('customLocations');\
+            container.innerHTML = '';\
+            customLocationCount = 0;\
+        \}\
+\
+        function toggleLocationSelection(event) \{\
+            const locationId = event.currentTarget.dataset.locationId;\
+            const locations = selectedScene === 'home' ? homeLocations : officeLocations;\
+            const location = locations.find(l => l.id === locationId);\
+            \
+            if (selectedRoute.find(r => r.id === locationId)) \{\
+                // \uc0\u20174 \u36335 \u32447 \u20013 \u31227 \u38500 \
+                selectedRoute = selectedRoute.filter(r => r.id !== locationId);\
+                event.currentTarget.classList.remove('selected');\
+            \} else \{\
+                // \uc0\u28155 \u21152 \u21040 \u36335 \u32447 \u20013 \
+                if (selectedRoute.length < 12) \{\
+                    selectedRoute.push(\{\
+                        id: locationId,\
+                        name: location.name,\
+                        icon: location.icon,\
+                        type: 'preset'\
+                    \});\
+                    event.currentTarget.classList.add('selected');\
+                \} else \{\
+                    alert('\uc0\u26368 \u22810 \u21482 \u33021 \u36873 \u25321 12\u20010 \u20301 \u32622 \u65281 ');\
+                    return;\
+                \}\
+            \}\
+            \
+            updateRouteDisplay();\
+        \}\
+\
+        let selectedIcon = '\uc0\u55357 \u56525 ';\
+        \
+        function showCustomLocationModal() \{\
+            if (selectedRoute.length >= 12) \{\
+                alert('\uc0\u26368 \u22810 \u21482 \u33021 \u36873 \u25321 12\u20010 \u20301 \u32622 \u65281 ');\
+                return;\
+            \}\
+            \
+            // \uc0\u37325 \u32622 \u27169 \u24577 \u26694 \
+            document.getElementById('customLocationName').value = '';\
+            selectedIcon = '\uc0\u55357 \u56525 ';\
+            \
+            // \uc0\u37325 \u32622 \u22270 \u26631 \u36873 \u25321 \
+            document.querySelectorAll('.icon-option').forEach(option => \{\
+                option.classList.remove('selected');\
+            \});\
+            document.querySelector('[data-icon="\uc0\u55357 \u56525 "]').classList.add('selected');\
+            \
+            // \uc0\u37325 \u32622 \u30830 \u23450 \u25353 \u38062 \u29366 \u24577 \
+            document.getElementById('confirmCustomLocation').disabled = true;\
+            \
+            // \uc0\u26174 \u31034 \u27169 \u24577 \u26694 \
+            document.getElementById('customLocationModal').classList.remove('hidden');\
+            \
+            // \uc0\u32858 \u28966 \u36755 \u20837 \u26694 \
+            setTimeout(() => \{\
+                document.getElementById('customLocationName').focus();\
+            \}, 100);\
+        \}\
+        \
+        function closeCustomLocationModal() \{\
+            document.getElementById('customLocationModal').classList.add('hidden');\
+        \}\
+        \
+        function selectIcon(event) \{\
+            // \uc0\u31227 \u38500 \u20854 \u20182 \u36873 \u25321 \
+            document.querySelectorAll('.icon-option').forEach(option => \{\
+                option.classList.remove('selected');\
+            \});\
+            \
+            // \uc0\u36873 \u25321 \u24403 \u21069 \u22270 \u26631 \
+            event.currentTarget.classList.add('selected');\
+            selectedIcon = event.currentTarget.dataset.icon;\
+        \}\
+        \
+        function validateCustomLocationInput() \{\
+            const name = document.getElementById('customLocationName').value.trim();\
+            const confirmBtn = document.getElementById('confirmCustomLocation');\
+            confirmBtn.disabled = !name;\
+        \}\
+        \
+        function confirmCustomLocation() \{\
+            const name = document.getElementById('customLocationName').value.trim();\
+            \
+            if (!name) \{\
+                alert('\uc0\u35831 \u36755 \u20837 \u20301 \u32622 \u21517 \u31216 \u65281 ');\
+                return;\
+            \}\
+            \
+            // \uc0\u26816 \u26597 \u26159 \u21542 \u24050 \u23384 \u22312 \u30456 \u21516 \u21517 \u31216 \
+            const existingNames = selectedRoute.map(r => r.name.toLowerCase());\
+            if (existingNames.includes(name.toLowerCase())) \{\
+                alert('\uc0\u35813 \u20301 \u32622 \u21517 \u31216 \u24050 \u23384 \u22312 \u65292 \u35831 \u20351 \u29992 \u19981 \u21516 \u30340 \u21517 \u31216 \u65281 ');\
+                return;\
+            \}\
+            \
+            customLocationCount++;\
+            const customId = `custom_$\{customLocationCount\}`;\
+            \
+            // \uc0\u28155 \u21152 \u21040 \u21487 \u36873 \u20301 \u32622 \
+            const container = document.getElementById('customLocations');\
+            const customDiv = document.createElement('div');\
+            customDiv.className = 'location-option bg-white p-4 rounded-lg shadow-md border-2 border-gray-200 cursor-pointer hover:border-blue-300 transition-all selected';\
+            customDiv.dataset.locationId = customId;\
+            customDiv.innerHTML = `\
+                <div class="flex items-center justify-between">\
+                    <div class="flex items-center location-content">\
+                        <span class="text-2xl mr-3">$\{selectedIcon\}</span>\
+                        <span class="font-medium">$\{name\}</span>\
+                    </div>\
+                    <button type="button" class="text-red-500 hover:text-red-700 text-sm delete-btn px-2 py-1 rounded hover:bg-red-50" data-custom-id="$\{customId\}">\uc0\u21024 \u38500 </button>\
+                </div>\
+            `;\
+            \
+            container.appendChild(customDiv);\
+            \
+            // \uc0\u20351 \u29992 \u20107 \u20214 \u22996 \u25176 \u32465 \u23450 \u21024 \u38500 \u20107 \u20214 \
+            setupCustomLocationEvents(customDiv, customId, name);\
+            \
+            // \uc0\u33258 \u21160 \u28155 \u21152 \u21040 \u36335 \u32447 \
+            selectedRoute.push(\{\
+                id: customId,\
+                name: name,\
+                icon: selectedIcon,\
+                type: 'custom'\
+            \});\
+            \
+            updateRouteDisplay();\
+            closeCustomLocationModal();\
+            \
+            // \uc0\u26174 \u31034 \u25104 \u21151 \u25552 \u31034 \
+            showSuccessMessage(`\uc0\u24050 \u28155 \u21152 \u33258 \u23450 \u20041 \u20301 \u32622 "$\{name\}"\u21040 \u35760 \u24518 \u36335 \u32447 \u20013 \u65281 `);\
+        \}\
+        \
+        function setupCustomLocationEvents(customDiv, customId, name) \{\
+            // \uc0\u32465 \u23450 \u21024 \u38500 \u25353 \u38062 \u20107 \u20214 \
+            const deleteBtn = customDiv.querySelector('.delete-btn');\
+            deleteBtn.onclick = function(e) \{\
+                e.preventDefault();\
+                e.stopPropagation();\
+                console.log('\uc0\u21024 \u38500 \u25353 \u38062 \u34987 \u28857 \u20987 :', customId); // \u35843 \u35797 \u26085 \u24535 \
+                removeCustomLocation(customId);\
+            \};\
+            \
+            // \uc0\u32465 \u23450 \u20301 \u32622 \u36873 \u25321 \u20107 \u20214 \
+            customDiv.onclick = function(e) \{\
+                // \uc0\u22914 \u26524 \u28857 \u20987 \u30340 \u26159 \u21024 \u38500 \u25353 \u38062 \u25110 \u20854 \u29238 \u20803 \u32032 \u65292 \u19981 \u25191 \u34892 \u36873 \u25321 \u36923 \u36753 \
+                if (e.target.classList.contains('delete-btn') || e.target.closest('.delete-btn')) \{\
+                    return;\
+                \}\
+                \
+                // \uc0\u25191 \u34892 \u20301 \u32622 \u36873 \u25321 \u36923 \u36753 \
+                const locationId = customDiv.dataset.locationId;\
+                const existingIndex = selectedRoute.findIndex(r => r.id === locationId);\
+                \
+                if (existingIndex !== -1) \{\
+                    // \uc0\u20174 \u36335 \u32447 \u20013 \u31227 \u38500 \
+                    selectedRoute.splice(existingIndex, 1);\
+                    customDiv.classList.remove('selected');\
+                \} else \{\
+                    // \uc0\u28155 \u21152 \u21040 \u36335 \u32447 \u20013 \
+                    if (selectedRoute.length < 12) \{\
+                        selectedRoute.push(\{\
+                            id: locationId,\
+                            name: name,\
+                            icon: selectedIcon,\
+                            type: 'custom'\
+                        \});\
+                        customDiv.classList.add('selected');\
+                    \} else \{\
+                        alert('\uc0\u26368 \u22810 \u21482 \u33021 \u36873 \u25321 12\u20010 \u20301 \u32622 \u65281 ');\
+                        return;\
+                    \}\
+                \}\
+                \
+                updateRouteDisplay();\
+            \};\
+        \}\
+        \
+        function showSuccessMessage(message) \{\
+            // \uc0\u21019 \u24314 \u20020 \u26102 \u25552 \u31034 \u26694 \
+            const toast = document.createElement('div');\
+            toast.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';\
+            toast.textContent = message;\
+            document.body.appendChild(toast);\
+            \
+            // \uc0\u26174 \u31034 \u21160 \u30011 \
+            setTimeout(() => \{\
+                toast.classList.remove('translate-x-full');\
+            \}, 100);\
+            \
+            // 3\uc0\u31186 \u21518 \u33258 \u21160 \u28040 \u22833 \
+            setTimeout(() => \{\
+                toast.classList.add('translate-x-full');\
+                setTimeout(() => \{\
+                    document.body.removeChild(toast);\
+                \}, 300);\
+            \}, 3000);\
+        \}\
+\
+\
+\
+        function removeCustomLocation(locationId) \{\
+            // \uc0\u33719 \u21462 \u20301 \u32622 \u20449 \u24687 \u29992 \u20110 \u30830 \u35748 \u23545 \u35805 \u26694 \
+            const location = selectedRoute.find(r => r.id === locationId);\
+            const locationName = location ? location.name : '\uc0\u35813 \u20301 \u32622 ';\
+            \
+            showDeleteConfirmModal(locationName, () => \{\
+                // \uc0\u29992 \u25143 \u30830 \u35748 \u21024 \u38500 \u30340 \u22238 \u35843 \u20989 \u25968 \
+                console.log('\uc0\u29992 \u25143 \u30830 \u35748 \u21024 \u38500 \u20301 \u32622 :', locationId);\
+                \
+                // \uc0\u20174 \u36335 \u32447 \u20013 \u31227 \u38500 \
+                const originalLength = selectedRoute.length;\
+                selectedRoute = selectedRoute.filter(r => r.id !== locationId);\
+                console.log('\uc0\u36335 \u32447 \u38271 \u24230 \u21464 \u21270 :', originalLength, '->', selectedRoute.length);\
+                \
+                // \uc0\u20174 DOM\u20013 \u31227 \u38500 \
+                const element = document.querySelector(`[data-location-id="$\{locationId\}"]`);\
+                if (element) \{\
+                    element.remove();\
+                    console.log('DOM\uc0\u20803 \u32032 \u24050 \u31227 \u38500 ');\
+                \}\
+                \
+                // \uc0\u20174 \u35760 \u24518 \u20869 \u23481 \u20013 \u31227 \u38500 \
+                if (memoryContents[locationId]) \{\
+                    delete memoryContents[locationId];\
+                    console.log('\uc0\u35760 \u24518 \u20869 \u23481 \u24050 \u21024 \u38500 ');\
+                \}\
+                \
+                updateRouteDisplay();\
+                \
+                // \uc0\u22914 \u26524 \u24403 \u21069 \u22312 \u27493 \u39588 5\u65292 \u38656 \u35201 \u37325 \u26032 \u29983 \u25104 \u34920 \u21333 \
+                if (currentStep === 5) \{\
+                    initializeMemoryContentForm();\
+                \}\
+                \
+                // \uc0\u26174 \u31034 \u21024 \u38500 \u25104 \u21151 \u25552 \u31034 \
+                showSuccessMessage(`\uc0\u33258 \u23450 \u20041 \u20301 \u32622 "$\{locationName\}"\u24050 \u21024 \u38500 \u65281 `);\
+            \}, () => \{\
+                // \uc0\u29992 \u25143 \u21462 \u28040 \u21024 \u38500 \u30340 \u22238 \u35843 \u20989 \u25968 \
+                console.log('\uc0\u29992 \u25143 \u21462 \u28040 \u21024 \u38500 ');\
+                showSuccessMessage('\uc0\u24050 \u21462 \u28040 \u21024 \u38500 \u25805 \u20316 ');\
+            \});\
+        \}\
+        \
+        function showDeleteConfirmModal(locationName, onConfirm, onCancel) \{\
+            // \uc0\u21019 \u24314 \u30830 \u35748 \u21024 \u38500 \u30340 \u27169 \u24577 \u26694 \
+            const modal = document.createElement('div');\
+            modal.id = 'deleteConfirmModal';\
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';\
+            modal.innerHTML = `\
+                <div class="bg-white rounded-2xl shadow-xl max-w-md w-full animate-scale-in">\
+                    <div class="p-6 border-b border-gray-200">\
+                        <div class="flex items-center">\
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">\
+                                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">\
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>\
+                                </svg>\
+                            </div>\
+                            <div>\
+                                <h3 class="text-lg font-semibold text-gray-900">\uc0\u30830 \u35748 \u21024 \u38500 </h3>\
+                                <p class="text-sm text-gray-600 mt-1">\uc0\u27492 \u25805 \u20316 \u26080 \u27861 \u25764 \u38144 </p>\
+                            </div>\
+                        </div>\
+                    </div>\
+                    <div class="p-6">\
+                        <p class="text-gray-700 mb-4">\
+                            \uc0\u30830 \u23450 \u35201 \u21024 \u38500 \u33258 \u23450 \u20041 \u20301 \u32622  <strong class="text-red-600">"$\{locationName\}"</strong> \u21527 \u65311 \
+                        </p>\
+                        <p class="text-sm text-gray-500">\
+                            \uc0\u21024 \u38500 \u21518 \u65292 \u35813 \u20301 \u32622 \u23558 \u20174 \u35760 \u24518 \u36335 \u32447 \u20013 \u31227 \u38500 \u65292 \u30456 \u20851 \u30340 \u35760 \u24518 \u20869 \u23481 \u20063 \u20250 \u34987 \u28165 \u38500 \u12290 \
+                        </p>\
+                    </div>\
+                    <div class="p-6 border-t border-gray-200 flex justify-end space-x-3">\
+                        <button id="cancelDelete" class="px-4 py-2 text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-all font-medium">\
+                            \uc0\u21462 \u28040 \
+                        </button>\
+                        <button id="confirmDelete" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all font-medium">\
+                            \uc0\u30830 \u23450 \u21024 \u38500 \
+                        </button>\
+                    </div>\
+                </div>\
+            `;\
+            \
+            document.body.appendChild(modal);\
+            \
+            // \uc0\u28155 \u21152 \u21160 \u30011 \u26679 \u24335 \
+            const style = document.createElement('style');\
+            style.textContent = `\
+                .animate-scale-in \{\
+                    animation: scaleIn 0.2s ease-out;\
+                \}\
+                @keyframes scaleIn \{\
+                    from \{\
+                        transform: scale(0.9);\
+                        opacity: 0;\
+                    \}\
+                    to \{\
+                        transform: scale(1);\
+                        opacity: 1;\
+                    \}\
+                \}\
+            `;\
+            document.head.appendChild(style);\
+            \
+            // \uc0\u32465 \u23450 \u20107 \u20214 \
+            const cancelBtn = modal.querySelector('#cancelDelete');\
+            const confirmBtn = modal.querySelector('#confirmDelete');\
+            \
+            const closeModal = () => \{\
+                document.body.removeChild(modal);\
+                document.head.removeChild(style);\
+            \};\
+            \
+            cancelBtn.onclick = () => \{\
+                closeModal();\
+                if (onCancel) onCancel();\
+            \};\
+            \
+            confirmBtn.onclick = () => \{\
+                closeModal();\
+                if (onConfirm) onConfirm();\
+            \};\
+            \
+            // \uc0\u28857 \u20987 \u32972 \u26223 \u20851 \u38381 \u65288 \u30456 \u24403 \u20110 \u21462 \u28040 \u65289 \
+            modal.onclick = (e) => \{\
+                if (e.target === modal) \{\
+                    closeModal();\
+                    if (onCancel) onCancel();\
+                \}\
+            \};\
+            \
+            // \uc0\u38190 \u30424 \u20107 \u20214 \
+            const handleKeydown = (e) => \{\
+                if (e.key === 'Escape') \{\
+                    closeModal();\
+                    if (onCancel) onCancel();\
+                    document.removeEventListener('keydown', handleKeydown);\
+                \} else if (e.key === 'Enter') \{\
+                    closeModal();\
+                    if (onConfirm) onConfirm();\
+                    document.removeEventListener('keydown', handleKeydown);\
+                \}\
+            \};\
+            \
+            document.addEventListener('keydown', handleKeydown);\
+            \
+            // \uc0\u32858 \u28966 \u21040 \u21462 \u28040 \u25353 \u38062 \u65288 \u26356 \u23433 \u20840 \u30340 \u40664 \u35748 \u36873 \u25321 \u65289 \
+            setTimeout(() => \{\
+                cancelBtn.focus();\
+            \}, 100);\
+        \}\
+\
+        function updateRouteDisplay() \{\
+            const container = document.getElementById('selectedRoute');\
+            const countElement = document.getElementById('routeCount');\
+            \
+            countElement.textContent = `($\{selectedRoute.length\}/12)`;\
+            \
+            if (selectedRoute.length === 0) \{\
+                container.innerHTML = `\
+                    <div class="text-center text-gray-500 py-8">\
+                        <div class="text-3xl mb-2">\uc0\u55356 \u57263 </div>\
+                        <p>\uc0\u28857 \u20987 \u24038 \u20391 \u20301 \u32622 \u26469 \u28155 \u21152 \u21040 \u36335 \u32447 \u20013 </p>\
+                    </div>\
+                `;\
+            \} else \{\
+                container.innerHTML = selectedRoute.map((location, index) => `\
+                    <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200 flex items-center justify-between">\
+                        <div class="flex items-center">\
+                            <span class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold mr-3">$\{index + 1\}</span>\
+                            <span class="text-xl mr-2">$\{location.icon\}</span>\
+                            <span class="font-medium">$\{location.name\}</span>\
+                        </div>\
+                        <div class="flex items-center space-x-2">\
+                            $\{index > 0 ? `<button onclick="moveLocationUp($\{index\})" class="text-blue-500 hover:text-blue-700 text-sm">\uc0\u8593 </button>` : ''\}\
+                            $\{index < selectedRoute.length - 1 ? `<button onclick="moveLocationDown($\{index\})" class="text-blue-500 hover:text-blue-700 text-sm">\uc0\u8595 </button>` : ''\}\
+                            <button onclick="removeFromRoute('$\{location.id\}')" class="text-red-500 hover:text-red-700 text-sm">\uc0\u10005 </button>\
+                        </div>\
+                    </div>\
+                `).join('');\
+            \}\
+            \
+            // \uc0\u26356 \u26032 \u28165 \u31354 \u25353 \u38062 \u29366 \u24577 \
+            const clearBtn = document.getElementById('clearRoute');\
+            clearBtn.disabled = selectedRoute.length === 0;\
+            \
+            updateStepDisplay();\
+        \}\
+\
+        function moveLocationUp(index) \{\
+            if (index > 0) \{\
+                [selectedRoute[index], selectedRoute[index - 1]] = [selectedRoute[index - 1], selectedRoute[index]];\
+                updateRouteDisplay();\
+            \}\
+        \}\
+\
+        function moveLocationDown(index) \{\
+            if (index < selectedRoute.length - 1) \{\
+                [selectedRoute[index], selectedRoute[index + 1]] = [selectedRoute[index + 1], selectedRoute[index]];\
+                updateRouteDisplay();\
+            \}\
+        \}\
+\
+        function removeFromRoute(locationId) \{\
+            selectedRoute = selectedRoute.filter(r => r.id !== locationId);\
+            \
+            // \uc0\u26356 \u26032 \u23545 \u24212 \u30340 \u36873 \u25321 \u29366 \u24577 \
+            const locationElement = document.querySelector(`[data-location-id="$\{locationId\}"]`);\
+            if (locationElement) \{\
+                locationElement.classList.remove('selected');\
+            \}\
+            \
+            updateRouteDisplay();\
+        \}\
+\
+        function clearRoute() \{\
+            selectedRoute = [];\
+            \
+            // \uc0\u28165 \u38500 \u25152 \u26377 \u36873 \u25321 \u29366 \u24577 \
+            document.querySelectorAll('.location-option').forEach(option => \{\
+                option.classList.remove('selected');\
+            \});\
+            \
+            updateRouteDisplay();\
+        \}\
+\
+        function initializeMemoryContentForm() \{\
+            const container = document.getElementById('memoryContentForm');\
+            \
+            container.innerHTML = selectedRoute.map((location, index) => `\
+                <div class="bg-gradient-to-r from-gray-50 to-blue-50 p-6 rounded-xl border border-gray-200">\
+                    <div class="flex items-center mb-4">\
+                        <span class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">$\{index + 1\}</span>\
+                        <span class="text-2xl mr-2">$\{location.icon\}</span>\
+                        <h3 class="text-lg font-semibold text-gray-800">$\{location.name\}</h3>\
+                    </div>\
+                    \
+                    <div class="grid md:grid-cols-2 gap-4">\
+                        <div>\
+                            <label class="block text-sm font-medium text-gray-700 mb-2">\uc0\u21407 \u20869 \u23481 </label>\
+                            <input type="text" \
+                                   id="original_$\{location.id\}" \
+                                   placeholder="$\{selectedMemoryType === 'numbers' ? '\uc0\u20363 \u22914 \u65306 13812345678' : '\u20363 \u22914 \u65306 abandon'\}" \
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"\
+                                   onchange="updateMemoryContent('$\{location.id\}', 'original', this.value)">\
+                        </div>\
+                        <div>\
+                            <label class="block text-sm font-medium text-gray-700 mb-2">\uc0\u35760 \u24518 \u26367 \u20195 \u21697 </label>\
+                            <input type="text" \
+                                   id="substitute_$\{location.id\}" \
+                                   placeholder="$\{selectedMemoryType === 'numbers' ? '\uc0\u20363 \u22914 \u65306 \u19968 \u29983 \u19968 \u19990 \u25105 \u29233 \u27515 \u20320 \u20102 \u21543 ' : '\u20363 \u22914 \u65306 \u19968 \u20010 \u34987 \u25243 \u24323 \u30340 \u23567 \u29399 '\}" \
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"\
+                                   onchange="updateMemoryContent('$\{location.id\}', 'substitute', this.value)">\
+                        </div>\
+                    </div>\
+                    \
+                    <div class="mt-3">\
+                        <label class="block text-sm font-medium text-gray-700 mb-2">\uc0\u32852 \u24819 \u22330 \u26223 \u65288 \u21487 \u36873 \u65289 </label>\
+                        <textarea id="scene_$\{location.id\}" \
+                                  placeholder="\uc0\u25551 \u36848 \u36825 \u20010 \u29289 \u21697 \u22312 \u35813 \u20301 \u32622 \u30340 \u29983 \u21160 \u22330 \u26223 \u65292 \u27604 \u22914 \u65306 \u22312 \u20837 \u21475 \u38376 \u25226 \u25163 \u19978 \u25346 \u30528 \u19968 \u20010 \u34987 \u25243 \u24323 \u30340 \u23567 \u29399 \u29609 \u20598 ..." \
+                                  rows="2" \
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"\
+                                  onchange="updateMemoryContent('$\{location.id\}', 'scene', this.value)"></textarea>\
+                    </div>\
+                </div>\
+            `).join('');\
+        \}\
+\
+        function updateMemoryContent(locationId, field, value) \{\
+            if (!memoryContents[locationId]) \{\
+                memoryContents[locationId] = \{\};\
+            \}\
+            memoryContents[locationId][field] = value;\
+            updateStepDisplay();\
+        \}\
+\
+        function initializeCasePreview() \{\
+            const container = document.getElementById('casePreview');\
+            \
+            container.innerHTML = `\
+                <div class="grid md:grid-cols-2 gap-4 mb-4">\
+                    <div>\
+                        <span class="text-sm text-gray-500">\uc0\u35760 \u24518 \u31867 \u22411 \u65306 </span>\
+                        <span class="font-medium">$\{selectedMemoryType === 'numbers' ? '\uc0\u25968 \u23383 \u20018 \u32452 \u21512 ' : '\u21333 \u35789 \u32452 \u21512 '\}</span>\
+                    </div>\
+                    <div>\
+                        <span class="text-sm text-gray-500">\uc0\u35760 \u24518 \u22330 \u26223 \u65306 </span>\
+                        <span class="font-medium">$\{selectedScene === 'home' ? '\uc0\u25105 \u30340 \u23478 ' : '\u21150 \u20844 \u23460 '\}</span>\
+                    </div>\
+                </div>\
+                <div class="mb-4">\
+                    <span class="text-sm text-gray-500">\uc0\u35760 \u24518 \u36335 \u32447 \u65306 </span>\
+                    <span class="font-medium">$\{selectedRoute.length\} \uc0\u20010 \u20301 \u32622 </span>\
+                </div>\
+                <div class="space-y-2">\
+                    $\{selectedRoute.map((location, index) => \{\
+                        const content = memoryContents[location.id] || \{\};\
+                        return `\
+                            <div class="flex items-center text-sm">\
+                                <span class="w-6 h-6 bg-gray-400 text-white rounded-full flex items-center justify-center text-xs mr-2">$\{index + 1\}</span>\
+                                <span class="mr-2">$\{location.icon\}</span>\
+                                <span class="font-medium mr-2">$\{location.name\}:</span>\
+                                <span class="text-blue-600">$\{content.original || '\uc0\u26410 \u22635 \u20889 '\}</span>\
+                                $\{content.substitute ? `<span class="text-gray-500 mx-1">\uc0\u8594 </span><span class="text-green-600">$\{content.substitute\}</span>` : ''\}\
+                            </div>\
+                        `;\
+                    \}).join('')\}\
+                </div>\
+            `;\
+        \}\
+\
+        function updateSaveButton() \{\
+            const caseName = document.getElementById('caseName').value.trim();\
+            const saveBtn = document.getElementById('saveCase');\
+            saveBtn.disabled = !caseName;\
+        \}\
+\
+        function saveCase() \{\
+            const caseName = document.getElementById('caseName').value.trim();\
+            const caseNotes = document.getElementById('caseNotes').value.trim();\
+            \
+            if (!caseName) \{\
+                alert('\uc0\u35831 \u36755 \u20837 \u26696 \u20363 \u21517 \u31216 \u65281 ');\
+                return;\
+            \}\
+            \
+            const caseData = \{\
+                id: Date.now().toString(),\
+                name: caseName,\
+                notes: caseNotes,\
+                memoryType: selectedMemoryType,\
+                scene: selectedScene,\
+                sceneBackground: sceneBackground,\
+                route: selectedRoute,\
+                contents: memoryContents,\
+                createdAt: new Date().toISOString()\
+            \};\
+            \
+            // \uc0\u20445 \u23384 \u21040 \u26412 \u22320 \u23384 \u20648 \
+            let savedCases = JSON.parse(localStorage.getItem('memoryCases') || '[]');\
+            savedCases.push(caseData);\
+            localStorage.setItem('memoryCases', JSON.stringify(savedCases));\
+            \
+            alert('\uc0\u26696 \u20363 \u20445 \u23384 \u25104 \u21151 \u65281 ');\
+            \
+            // \uc0\u37325 \u32622 \u34920 \u21333 \
+            resetForm();\
+        \}\
+\
+        function resetForm() \{\
+            currentStep = 1;\
+            selectedMemoryType = null;\
+            selectedScene = null;\
+            sceneBackground = null;\
+            selectedRoute = [];\
+            memoryContents = \{\};\
+            customLocationCount = 0;\
+            \
+            // \uc0\u28165 \u31354 \u34920 \u21333 \
+            document.getElementById('caseName').value = '';\
+            document.getElementById('caseNotes').value = '';\
+            \
+            // \uc0\u31227 \u38500 \u25152 \u26377 \u36873 \u25321 \u29366 \u24577 \
+            document.querySelectorAll('.memory-type-option, .scene-option, .location-option').forEach(option => \{\
+                option.classList.remove('ring-4', 'ring-blue-300', 'selected');\
+            \});\
+            \
+            // \uc0\u38544 \u34255 \u30830 \u35748 \u20449 \u24687 \
+            document.getElementById('selectedMemoryType').classList.add('hidden');\
+            document.getElementById('selectedScene').classList.add('hidden');\
+            document.getElementById('backgroundUpload').classList.add('hidden');\
+            \
+            updateStepDisplay();\
+        \}\
+\
+        function loadSavedCases() \{\
+            // \uc0\u36825 \u37324 \u21487 \u20197 \u21152 \u36733 \u24050 \u20445 \u23384 \u30340 \u26696 \u20363 \
+        \}\
+\
+        function showSavedCases() \{\
+            const savedCases = JSON.parse(localStorage.getItem('memoryCases') || '[]');\
+            const container = document.getElementById('savedCasesList');\
+            \
+            if (savedCases.length === 0) \{\
+                container.innerHTML = `\
+                    <div class="text-center py-8">\
+                        <div class="text-4xl mb-4">\uc0\u55357 \u56541 </div>\
+                        <p class="text-gray-600">\uc0\u36824 \u27809 \u26377 \u20445 \u23384 \u30340 \u35760 \u24518 \u26696 \u20363 </p>\
+                        <p class="text-sm text-gray-500 mt-2">\uc0\u23436 \u25104 \u19968 \u20010 \u35760 \u24518 \u23467 \u27583 \u30340 \u21019 \u24314 \u21518 \u65292 \u23601 \u21487 \u20197 \u22312 \u36825 \u37324 \u26597 \u30475 \u20102 </p>\
+                    </div>\
+                `;\
+            \} else \{\
+                container.innerHTML = savedCases.map(caseData => `\
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">\
+                        <div class="flex items-center justify-between mb-2">\
+                            <h3 class="text-lg font-semibold text-gray-800">$\{caseData.name\}</h3>\
+                            <span class="text-xs text-gray-500">$\{new Date(caseData.createdAt).toLocaleDateString()\}</span>\
+                        </div>\
+                        <div class="text-sm text-gray-600 mb-2">\
+                            <span class="mr-4">\uc0\u31867 \u22411 : $\{caseData.memoryType === 'numbers' ? '\u25968 \u23383 \u20018 ' : '\u21333 \u35789 '\}</span>\
+                            <span class="mr-4">\uc0\u22330 \u26223 : $\{caseData.scene === 'home' ? '\u23478 ' : '\u21150 \u20844 \u23460 '\}</span>\
+                            <span>\uc0\u20301 \u32622 : $\{caseData.route.length\}\u20010 </span>\
+                        </div>\
+                        $\{caseData.notes ? `<p class="text-sm text-gray-600 mb-3">$\{caseData.notes\}</p>` : ''\}\
+                        <div class="flex space-x-2">\
+                            <button onclick="viewCase('$\{caseData.id\}')" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">\uc0\u26597 \u30475 \u35814 \u24773 </button>\
+                            <button onclick="practiceCase('$\{caseData.id\}')" class="bg-green-500 text-white px-3 py-1 rounded text-sm hover:bg-green-600">\uc0\u24320 \u22987 \u32451 \u20064 </button>\
+                            <button onclick="deleteCase('$\{caseData.id\}')" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">\uc0\u21024 \u38500 </button>\
+                        </div>\
+                    </div>\
+                `).join('');\
+            \}\
+            \
+            document.getElementById('savedCasesModal').classList.remove('hidden');\
+        \}\
+\
+        function closeCasesModal() \{\
+            document.getElementById('savedCasesModal').classList.add('hidden');\
+        \}\
+\
+        function viewCase(caseId) \{\
+            const savedCases = JSON.parse(localStorage.getItem('memoryCases') || '[]');\
+            const caseData = savedCases.find(c => c.id === caseId);\
+            \
+            if (caseData) \{\
+                alert(`\uc0\u26696 \u20363 \u35814 \u24773 \u65306 \\n\\n\u21517 \u31216 \u65306 $\{caseData.name\}\\n\u31867 \u22411 \u65306 $\{caseData.memoryType === 'numbers' ? '\u25968 \u23383 \u20018 ' : '\u21333 \u35789 '\}\\n\u22330 \u26223 \u65306 $\{caseData.scene === 'home' ? '\u23478 ' : '\u21150 \u20844 \u23460 '\}\\n\u20301 \u32622 \u25968 \u37327 \u65306 $\{caseData.route.length\}\\n\\n\u35760 \u24518 \u20869 \u23481 \u65306 \\n$\{caseData.route.map((loc, i) => `$\{i+1\}. $\{loc.name\}: $\{caseData.contents[loc.id]?.original || '\u26410 \u22635 \u20889 '\}`).join('\\n')\}`);\
+            \}\
+        \}\
+\
+        function practiceCase(caseId) \{\
+            alert('\uc0\u32451 \u20064 \u21151 \u33021 \u27491 \u22312 \u24320 \u21457 \u20013 \u65292 \u25964 \u35831 \u26399 \u24453 \u65281 ');\
+        \}\
+\
+        function deleteCase(caseId) \{\
+            if (confirm('\uc0\u30830 \u23450 \u35201 \u21024 \u38500 \u36825 \u20010 \u35760 \u24518 \u26696 \u20363 \u21527 \u65311 ')) \{\
+                let savedCases = JSON.parse(localStorage.getItem('memoryCases') || '[]');\
+                savedCases = savedCases.filter(c => c.id !== caseId);\
+                localStorage.setItem('memoryCases', JSON.stringify(savedCases));\
+                showSavedCases(); // \uc0\u21047 \u26032 \u21015 \u34920 \
+            \}\
+        \}\
+        \
+        function handleKeyboardEvents(event) \{\
+            // \uc0\u33258 \u23450 \u20041 \u20301 \u32622 \u27169 \u24577 \u26694 \u38190 \u30424 \u20107 \u20214 \
+            if (!document.getElementById('customLocationModal').classList.contains('hidden')) \{\
+                if (event.key === 'Enter') \{\
+                    event.preventDefault();\
+                    const confirmBtn = document.getElementById('confirmCustomLocation');\
+                    if (!confirmBtn.disabled) \{\
+                        confirmCustomLocation();\
+                    \}\
+                \} else if (event.key === 'Escape') \{\
+                    event.preventDefault();\
+                    closeCustomLocationModal();\
+                \}\
+            \}\
+            \
+            // \uc0\u24050 \u20445 \u23384 \u26696 \u20363 \u27169 \u24577 \u26694 \u38190 \u30424 \u20107 \u20214 \
+            if (!document.getElementById('savedCasesModal').classList.contains('hidden')) \{\
+                if (event.key === 'Escape') \{\
+                    event.preventDefault();\
+                    closeCasesModal();\
+                \}\
+            \}\
+        \}\
+    </script>\
+<script>(function()\{function c()\{var b=a.contentDocument||a.contentWindow.document;if(b)\{var d=b.createElement('script');d.innerHTML="window.__CF$cv$params=\{r:'978b33081245e025',t:'MTc1Njc5NzE0OS4wMDAwMDA='\};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)\}\}if(document.body)\{var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else\{var e=document.onreadystatechange||function()\{\};document.onreadystatechange=function(b)\{e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())\}\}\}\})();</script></body>\
+</html>\
+}
